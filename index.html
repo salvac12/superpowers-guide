@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Superpowers - Guia de Referencia</title>
+    <style>
+        :root {
+            --bg: #0d1117;
+            --surface: #161b22;
+            --surface2: #1c2333;
+            --border: #30363d;
+            --text: #e6edf3;
+            --text-muted: #8b949e;
+            --accent: #58a6ff;
+            --accent2: #3fb950;
+            --accent3: #d2a8ff;
+            --accent4: #f0883e;
+            --accent5: #f778ba;
+            --danger: #f85149;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Layout */
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            padding: 24px 16px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            overflow-y: auto;
+            z-index: 10;
+        }
+
+        .sidebar-logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--accent3);
+            margin-bottom: 4px;
+        }
+
+        .sidebar-version {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar-section {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin: 20px 0 8px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 6px 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            border-radius: 6px;
+            transition: all 0.15s;
+        }
+
+        .sidebar a:hover {
+            color: var(--text);
+            background: var(--surface2);
+        }
+
+        .sidebar a.active {
+            color: var(--accent);
+            background: rgba(88, 166, 255, 0.1);
+        }
+
+        /* Main content */
+        .main {
+            margin-left: 280px;
+            flex: 1;
+            max-width: 900px;
+            padding: 40px 48px;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, rgba(88,166,255,0.1), rgba(210,168,255,0.1));
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent), var(--accent3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: var(--text-muted);
+            max-width: 600px;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .dot-green { background: var(--accent2); }
+        .dot-blue { background: var(--accent); }
+        .dot-purple { background: var(--accent3); }
+
+        /* Sections */
+        section {
+            margin-bottom: 48px;
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 24px 0 12px;
+            color: var(--accent);
+        }
+
+        h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin: 16px 0 8px;
+            color: var(--accent3);
+        }
+
+        p {
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            transition: border-color 0.2s;
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .card-tag {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 11px;
+            font-weight: 600;
+            border-radius: 12px;
+            margin-right: 4px;
+        }
+
+        .tag-blue { background: rgba(88,166,255,0.15); color: var(--accent); }
+        .tag-green { background: rgba(63,185,80,0.15); color: var(--accent2); }
+        .tag-purple { background: rgba(210,168,255,0.15); color: var(--accent3); }
+        .tag-orange { background: rgba(240,136,62,0.15); color: var(--accent4); }
+        .tag-pink { background: rgba(247,120,186,0.15); color: var(--accent5); }
+
+        /* Code blocks */
+        code {
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-size: 13px;
+            background: var(--surface2);
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: var(--accent4);
+        }
+
+        pre {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            overflow-x: auto;
+            margin: 12px 0;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            color: var(--text);
+        }
+
+        /* Flow diagram */
+        .flow {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 16px 0;
+        }
+
+        .flow-step {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+            min-width: 100px;
+        }
+
+        .flow-arrow {
+            color: var(--text-muted);
+            font-size: 18px;
+        }
+
+        .flow-step.blue { border-color: var(--accent); color: var(--accent); }
+        .flow-step.green { border-color: var(--accent2); color: var(--accent2); }
+        .flow-step.purple { border-color: var(--accent3); color: var(--accent3); }
+        .flow-step.orange { border-color: var(--accent4); color: var(--accent4); }
+        .flow-step.pink { border-color: var(--accent5); color: var(--accent5); }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 14px;
+        }
+
+        th {
+            text-align: left;
+            padding: 10px 14px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        tr:hover td {
+            background: var(--surface);
+        }
+
+        /* Lists */
+        ul, ol {
+            margin: 8px 0 16px 24px;
+        }
+
+        li {
+            margin: 6px 0;
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        li strong {
+            color: var(--accent);
+        }
+
+        /* Callouts */
+        .callout {
+            border-left: 3px solid;
+            padding: 12px 16px;
+            margin: 16px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 14px;
+        }
+
+        .callout-info {
+            border-color: var(--accent);
+            background: rgba(88,166,255,0.05);
+        }
+
+        .callout-success {
+            border-color: var(--accent2);
+            background: rgba(63,185,80,0.05);
+        }
+
+        .callout-warning {
+            border-color: var(--accent4);
+            background: rgba(240,136,62,0.05);
+        }
+
+        .callout-tip {
+            border-color: var(--accent3);
+            background: rgba(210,168,255,0.05);
+        }
+
+        .callout-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        /* Skill detail */
+        .skill-detail {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 24px;
+            margin: 20px 0;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .skill-name {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .skill-when {
+            background: var(--surface2);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 12px 0;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .skill-when strong {
+            color: var(--accent4);
+        }
+
+        /* Separator */
+        hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 32px 0;
+        }
+
+        /* Last updated */
+        .last-updated {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 13px;
+            padding: 32px 0;
+            border-top: 1px solid var(--border);
+            margin-top: 48px;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .sidebar { display: none; }
+            .main { margin-left: 0; padding: 24px 16px; }
+            .card-grid { grid-template-columns: 1fr; }
+            .flow { flex-direction: column; }
+            .flow-arrow { transform: rotate(90deg); }
+        }
+
+        /* Smooth scroll */
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-logo">Superpowers</div>
+            <div class="sidebar-version">v5.0.7 &middot; by Jesse Vincent &middot; MIT</div>
+
+            <div class="sidebar-section">Inicio</div>
+            <a href="#que-es">Que es Superpowers?</a>
+            <a href="#filosofia">Filosofia</a>
+            <a href="#flujo">Flujo de trabajo</a>
+            <a href="#inicio-rapido">Inicio rapido</a>
+
+            <div class="sidebar-section">Las 14 Skills</div>
+            <a href="#brainstorming">Brainstorming</a>
+            <a href="#writing-plans">Writing Plans</a>
+            <a href="#executing-plans">Executing Plans</a>
+            <a href="#subagent-driven">Subagent-Driven Dev</a>
+            <a href="#parallel-agents">Parallel Agents</a>
+            <a href="#tdd">Test-Driven Development</a>
+            <a href="#debugging">Systematic Debugging</a>
+            <a href="#git-worktrees">Git Worktrees</a>
+            <a href="#requesting-review">Requesting Code Review</a>
+            <a href="#receiving-review">Receiving Code Review</a>
+            <a href="#verification">Verification</a>
+            <a href="#finishing-branch">Finishing a Branch</a>
+            <a href="#writing-skills">Writing Skills</a>
+            <a href="#using-superpowers">Using Superpowers</a>
+
+            <div class="sidebar-section">Referencia</div>
+            <a href="#cuando-usar">Cuando usar cada skill</a>
+            <a href="#comandos">Comandos slash</a>
+            <a href="#ecosistema">Ecosistema</a>
+            <a href="#config">Configuracion</a>
+            <a href="#actualizaciones">Actualizaciones</a>
+        </nav>
+
+        <!-- Main content -->
+        <main class="main">
+            <!-- Hero -->
+            <div class="hero" id="que-es">
+                <h1>Superpowers</h1>
+                <p>Framework de skills para Claude Code que convierte desarrollo ad-hoc en un proceso sistematico: brainstorming, planning, ejecucion con subagentes, TDD y verificacion.</p>
+                <div class="hero-meta">
+                    <span class="hero-badge"><span class="dot dot-green"></span> v5.0.7 Estable</span>
+                    <span class="hero-badge"><span class="dot dot-blue"></span> 137k+ Stars</span>
+                    <span class="hero-badge"><span class="dot dot-purple"></span> 14 Skills</span>
+                </div>
+            </div>
+
+            <!-- Filosofia -->
+            <section id="filosofia">
+                <h2>Filosofia</h2>
+                <p>Superpowers se basa en principios que guian TODA interaccion:</p>
+
+                <div class="card-grid">
+                    <div class="card">
+                        <div class="card-title">Sistematico > Ad-hoc</div>
+                        <div class="card-desc">Nunca saltar directamente a codificar. Primero entender, disenar, planificar y solo entonces implementar.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Evidencia > Afirmaciones</div>
+                        <div class="card-desc">Nunca decir "esta arreglado" sin haber ejecutado los tests y verificado el output. Pruebas antes de claims.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Tests primero (TDD)</div>
+                        <div class="card-desc">RED-GREEN-REFACTOR siempre. Escribir el test que falla antes de escribir la implementacion.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Simplicidad como objetivo</div>
+                        <div class="card-desc">YAGNI (You Aren't Gonna Need It). La solucion mas simple que funcione. Reducir complejidad es la meta.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Flujo de trabajo -->
+            <section id="flujo">
+                <h2>Flujo de trabajo completo</h2>
+                <p>El ciclo de desarrollo de Superpowers tiene 7 fases. No todas son obligatorias en cada tarea:</p>
+
+                <div class="flow">
+                    <div class="flow-step purple">Brainstorm</div>
+                    <span class="flow-arrow">&rarr;</span>
+                    <div class="flow-step blue">Worktree</div>
+                    <span class="flow-arrow">&rarr;</span>
+                    <div class="flow-step orange">Plan</div>
+                    <span class="flow-arrow">&rarr;</span>
+                    <div class="flow-step green">Execute</div>
+                    <span class="flow-arrow">&rarr;</span>
+                    <div class="flow-step green">TDD</div>
+                    <span class="flow-arrow">&rarr;</span>
+                    <div class="flow-step blue">Review</div>
+                    <span class="flow-arrow">&rarr;</span>
+                    <div class="flow-step pink">Finish</div>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fase</th>
+                            <th>Skill</th>
+                            <th>Que sucede</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Disenar</strong></td>
+                            <td><code>brainstorming</code></td>
+                            <td>Preguntas clarificadoras, explorar alternativas, presentar diseno en bloques digeribles para aprobacion del usuario</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Aislar</strong></td>
+                            <td><code>using-git-worktrees</code></td>
+                            <td>Crear rama aislada en worktree, verificar que los tests pasan en el baseline antes de empezar</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Planificar</strong></td>
+                            <td><code>writing-plans</code></td>
+                            <td>Descomponer el trabajo en micro-tareas de 2-5 minutos con paths exactos, snippets de codigo y pasos de verificacion</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. Ejecutar</strong></td>
+                            <td><code>subagent-driven-development</code><br>o <code>executing-plans</code></td>
+                            <td>Despachar subagentes especializados por tarea con review en 2 fases (spec compliance + code quality)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5. Testear</strong></td>
+                            <td><code>test-driven-development</code></td>
+                            <td>RED (test que falla) &rarr; GREEN (codigo minimo para pasar) &rarr; REFACTOR (limpiar sin romper)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>6. Revisar</strong></td>
+                            <td><code>requesting-code-review</code></td>
+                            <td>Verificacion sistematica contra el plan original. Issues por severidad (blocking vs non-blocking)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>7. Completar</strong></td>
+                            <td><code>finishing-a-development-branch</code></td>
+                            <td>Todos los tests pasan &rarr; opciones: merge, crear PR, o descartar. Cleanup del entorno</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Inicio rapido -->
+            <section id="inicio-rapido">
+                <h2>Inicio rapido</h2>
+
+                <div class="callout callout-info">
+                    <div class="callout-title">Como se activan las skills?</div>
+                    Superpowers funciona automaticamente. Cuando le pides algo a Claude Code, el detecta que skill aplicar y la invoca via la herramienta <code>Skill</code>. No necesitas hacer nada especial.
+                </div>
+
+                <h3>Para construir algo nuevo</h3>
+                <p>Simplemente dile a Claude Code lo que quieres. El activara automaticamente:</p>
+                <ol>
+                    <li><strong>brainstorming</strong> &mdash; te hara preguntas antes de escribir una linea de codigo</li>
+                    <li><strong>writing-plans</strong> &mdash; creara un plan detallado para tu aprobacion</li>
+                    <li><strong>subagent-driven-development</strong> &mdash; ejecutara cada tarea con subagentes y reviews</li>
+                    <li><strong>verification-before-completion</strong> &mdash; verificara que todo funciona antes de declarar victoria</li>
+                </ol>
+
+                <h3>Para arreglar un bug</h3>
+                <ol>
+                    <li><strong>systematic-debugging</strong> &mdash; 4 fases de analisis de causa raiz</li>
+                    <li><strong>test-driven-development</strong> &mdash; test que reproduce el bug, luego fix</li>
+                    <li><strong>verification-before-completion</strong> &mdash; confirmar que esta resuelto con evidencia</li>
+                </ol>
+
+                <h3>Comandos manuales</h3>
+                <p>Tambien puedes invocar skills directamente:</p>
+                <pre><code>/brainstorm        &mdash; Iniciar sesion de diseno
+/write-plan        &mdash; Crear plan de implementacion
+/execute-plan      &mdash; Ejecutar un plan existente</code></pre>
+            </section>
+
+            <hr>
+
+            <!-- SKILLS DETALLADAS -->
+            <section>
+                <h2>Las 14 Skills en detalle</h2>
+            </section>
+
+            <!-- Brainstorming -->
+            <section id="brainstorming">
+                <div class="skill-detail">
+                    <div class="skill-header">
+                        <div>
+                            <div class="skill-name">Brainstorming</div>
+                            <span class="card-tag tag-purple">Diseno</span>
+                            <span class="card-tag tag-blue">Slash: /brainstorm</span>
+                        </div>
+                    </div>
+                    <div class="skill-when">
+                        <strong>Cuando se activa:</strong> ANTES de cualquier trabajo creativo &mdash; crear features, construir componentes, anadir funcionalidad o modificar comportamiento.
+                    </div>
+                    <h4>Que hace</h4>
+                    <ul>
+                        <li>Hace preguntas clarificadoras para entender la intencion real del usuario</li>
+                        <li>Explora alternativas de diseno antes de comprometerse con una solucion</li>
+                        <li>Presenta especificaciones en bloques digeribles para aprobacion incremental</li>
+                        <li>Refina ideas a traves de conversacion socratica</li>
+                    </ul>
+                    <h4>Flujo</h4>
+                    <div class="flow">
+                        <div class="flow-step">Entender intent</div>
+                        <span class="flow-arrow">&rarr;</span>
+                        <div class="flow-step">Preguntas</div>
+                        <span class="flow-arrow">&rarr;</span>
+                        <div class="flow-step">Alternativas</div>
+                        <span class="flow-arrow">&rarr;</span>
+                        <div class="flow-step">Spec incremental</div>
+                        <span class="flow-arrow">&rarr;</span>
+                        <div class="flow-step purple">Aprobacion</div>
+                    </div>
+                    <div class="callout callout-tip">
+                        <div class="callout-title">Clave</div>
+                        La regla de oro: NO escribir codigo hasta que el usuario apruebe el diseno. Preguntar "que intentas lograr realmente?" antes de proponer soluciones.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Writing Plans -->
+            <section id="writing-plans">
+                <div class="skill-detail">
+                    <div class="skill-header">
+                        <div>
+                            <div class="skill-name">Writing Plans</div>
+                            <span class="card-tag tag-orange">Planificacion</span>
+                            <span class="card-tag tag-blue">Slash: /write-plan</span>
+                        </div>
+                    </div>
+                    <div class="skill-when">
+                        <strong>Cuando se activa:</strong> Cuando tienes un spec o requisitos para una tarea multi-paso, ANTES de tocar codigo.
+                    </div>
+                    <h4>Que hace</h4>
+                    <ul>
+                        <li>Descompone el trabajo aprobado en tareas de <strong>2-5 minutos</strong></li>
+                        <li>Cada tarea incluye: paths exactos de archivos, snippets de codigo, pasos de verificacion</li>
+                        <li>El plan se guarda como archivo <code>.md</code> para referencia</li>
+                        <li>Un reviewer valida el plan antes de ejecutar</li>
+                    </ul>
+                    <h4>Estructura de una tarea en el plan</h4>
+                    <pre><code>## Tarea 3: Agregar validacion al formulario
+
+**Archivos:** src/components/Form.tsx, src/utils/validate.ts
+**Estimado:** 3 minutos
+
+**Pasos:**
+1. Crear funcion validateEmail() en validate.ts
+2. Importar y usar en Form.tsx en el onSubmit
+3. Mostrar error en el UI
+
+**Verificacion:**
+- [ ] Test: email invalido muestra error
+- [ ] Test: email valido pasa validacion
+- [ ] npm test pasa</code></pre>
+                </div>
+            </section>
+
+            <!-- Executing Plans -->
+            <section id="executing-plans">
+                <div class="skill-detail">
+                    <div class="skill-header">
+                        <div>
+                            <div class="skill-name">Executing Plans</div>
+                            <span class="card-tag tag-green">Ejecucion</span>
+                            <span class="card-tag tag-blue">Slash: /execute-plan</span>
+                        </div>
+                    </div>
+                    <div class="skill-when">
+                        <strong>Cuando se activa:</strong> Cuando tienes un plan de implementacion escrito y quieres ejecutarlo en una sesion separada con checkpoints de review.
+                    </div>
+                    <h4>Que hace</h4>
+                    <ul>
+                        <li>Toma un plan escrito y lo ejecuta tarea por tarea</li>
+                        <li>Puntos de verificacion entre tareas</li>
+                        <li>Puede ejecutar en modo batch o interactivo</li>
+                        <li>Alternativa a subagent-driven-development para planes mas simples</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Subagent-Driven Development -->
+            <section id="subagent-driven">
+                <div class="skill-detail">
+                    <div class="skill-header">
+                        <div>
+                            <div class="skill-name">Subagent-Driven Development</div>
+                            <span class="card-tag tag-green">Ejecucion</span>
+                            <span class="card-tag tag-pink">Multi-agente</span>
+                        </div>
+                    </div>
+                    <div class="skill-when">
+                        <strong>Cuando se activa:</strong> Cuando se ejecutan planes de implementacion con tareas independientes en la sesion actual.
+                    </div>
+                    <h4>Que hace</h4>
+                    <ul>
+                        <li>Despacha un <strong>subagente fresco</strong> para cada tarea del plan</li>
+                        <li>Cada subagente recibe contexto completo (spec + archivos relevantes)</li>
+                        <li>Review en 2 fases despues de cada tarea:
+                            <ol>
+                                <li><strong>Spec compliance:</strong> El codigo cumple la especificacion?</li>
+                                <li><strong>Code quality:</strong> El codigo es limpio, seguro y mantenible?</li>
+                            </ol>
+                        </li>
+                        <li>Si el review encuentra issues, el subagente los corrige antes de continuar</li>
+                    </ul>
+                    <div class="callout callout-success">
+                        <div class="callout-title">Ventaja clave</div>
+                        Cada subagente empieza con contexto fresco. No arrastra asunciones ni estado corrupto de tareas anteriores.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Parallel Agents -->
+            <section id="parallel-agents">
+                <div class="skill-detail">
+                    <div class="skill-header">
+                        <div>
+                            <div class="skill-name">Dispatching Parallel Agents</div>
+                            <span class="card-tag tag-green">Ejecucion</span>
+                            <span class="card-tag tag-pink">Multi-agente</span>
+                        </div>
+                    </div>
+                    <div class="skill-when">
+                        <strong>Cuando se activa:</strong> Cuando hay 2+ tareas independientes que pueden trabajarse sin estado compartido ni dependencias secuenciales.
+                    </div>
+                    <h4>Que hace</h4>
+                    <ul>
+                        <li>Identifica tareas que pueden ejecutarse en paralelo</li>
+                        <li>Lanza multiples subagentes simultaneamente</li>
+                        <li>Cada agente trabaja en su propia tarea de forma aislada</li>
+                        <li>Recolecta resultados y los integra</li>
+                    </ul>
+                    <div class="callout callout-warning">
+                        <div class="callout-title">Requisito</div>
+                        Las tareas deben ser verdaderamente independientes: sin archivos compartidos, sin dependencias de orden, sin estado comun.
+                    </div>
+                </div>
+            </section>
+
+            <!-- TDD -->
+            <section id="tdd">
+                <div class="skill-detail">
+                    <div class="skill-header">
+                        <div>
+                            <div class="skill-name">Test-Driven Development</div>
+                            <span class="card-tag tag-green">Testing</span>
+                        </div>
+                    </div>
+                    <div class="skill-when">
+                        <strong>Cuando se activa:</strong> Cuando se implementa cualquier feature o bugfix, ANTES de escribir codigo de implementacion.
+                    </div>
+                    <h4>El ciclo RED-GREEN-REFACTOR</h4>
+                    <div class="flow">
+                        <div class="flow-step" style="border-color: var(--danger); color: var(--danger);">RED: Test que falla</div>
+                        <span class="flow-arrow">&rarr;</span>
+                        <div class="flow-step green">GREEN: Codigo minimo</div>
+                        <span class="flow-arrow">&rarr;</span>
+                        <div class="flow-step purple">REFACTOR: Limpiar</div>
+                        <span class="flow-arrow">&rarr;</span>
+                        <div class="flow-step blue">Verificar</div>
+                    </div>
+                    <h4>Reglas estrictas</h4>
+                    <ol>
+                        <li><strong>RED:</strong> Escribir un test que FALLA. Ejecutarlo y confirmar que falla por la razon correcta</li>
+                        <li><strong>GREEN:</strong> Escribir el MINIMO codigo para que el test pase. Nada mas</li>
+                        <li><strong>REFACTOR:</strong> Mejorar el codigo sin cambiar el comportamiento. Los tests siguen pasando</li>
+                    </ol>
+                    <h4>Anti-patrones que detecta</h4>
+                    <ul>
+                        <li>Escribir implementacion antes del test</li>
+                        <li>Tests que nunca fallan (no prueban nada)</li>
+                        <li>Tests acoplados a la implementacion (fragiles)</li>
+                        <li>Mockear todo en vez de probar comportamiento real</li>
+                        <li>Tests demasiado grandes que prueban multiples cosas</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Debugging -->
+            <section id="debugging">
+                <div class="skill-detail">
+                    <div class="skill-header">
+                        <div>
+                            <div class="skill-name">Systematic Debugging</div>
+                            <span class="card-tag tag-orange">Debugging</span>
+                        </div>
+                    </div>
+                    <div class="skill-when">
+                        <strong>Cuando se activa:</strong> Cuando algo falla y necesitas encontrar la causa raiz de forma metodica, no por prueba y error.
+                    </div>
+                    <h4>Las 4 fases</h4>
+                    <table>
+                        <thead>
+                            <tr><th>Fase</th><th>Objetivo</th><th>Acciones</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1. Recoger</strong></td>
+                                <td>Entender que pasa</td>
+                                <td>Logs, errores, stack traces, estado del sistema</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2. Hipotesis</strong></td>
+                                <td>Formular posibles causas</td>
+                                <td>Listar hipotesis ordenadas por probabilidad</td>
+                            </tr>
+                            <tr>
+                                <td><strong>3. Probar</strong></td>
+                                <td>Validar o descartar</td>
+                                <td>Disenar experimento que confirme/refute cada hipotesis</td>
+                            </tr>
+                            <tr>
+                                <td><strong>4. Resolver</strong></td>
+                                <td>Arreglar la causa raiz</td>
+                                <td>Fix + test que reproduce el bug + verificacion</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="callout callout-warning">
+                        <div class="callout-title">Regla de oro</div>
+                        NUNCA adivinar o probar cambios al azar. Cada cambio debe estar respaldado por una hipotesis verificable.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Git Worktrees -->
+            <section id="git-worktrees">
+                <div class="skill-detail">
+                    <div class="skill-header">
+                        <div>
+                            <div class="skill-name">Using Git Worktrees</div>
+                            <span class="card-tag tag-blue">Git</span>
+                        </div>
+                    </div>
+                    <div class="skill-when">
+                        <strong>Cuando se activa:</strong> Cuando se empieza trabajo en una feature que necesita aislamiento del workspace actual, o antes de ejecutar planes de implementacion.
+                    </div>
+                    <h4>Que hace</h4>
+                    <ul>
+                        <li>Crea un <strong>git worktree</strong> &mdash; una copia aislada del repo en otra carpeta</li>
+                        <li>Verifica que los tests pasan en el baseline ANTES de empezar</li>
+                        <li>Trabaja sin afectar tu rama principal</li>
+                        <li>Limpieza automatica al terminar</li>
+                    </ul>
+                    <h4>Por que es importante</h4>
+                    <p>Si algo sale mal durante la implementacion, tu rama principal sigue intacta. Es como un "sandbox" para experimentar con seguridad.</p>
+                </div>
+            </section>
+
+            <!-- Requesting Code Review -->
+            <section id="requesting-review">
+                <div class="skill-detail">
+                    <div class="skill-header">
+                        <div>
+                            <div class="skill-name">Requesting Code Review</div>
+                            <span class="card-tag tag-blue">Review</span>
+                        </div>
+                    </div>
+                    <div class="skill-when">
+                        <strong>Cuando se activa:</strong> Al completar tareas, implementar features importantes, o antes de hacer merge para verificar que el trabajo cumple los requisitos.
+                    </div>
+                    <h4>Proceso</h4>
+                    <ol>
+                        <li>Recopilar todos los cambios hechos (git diff)</li>
+                        <li>Review de spec compliance: cumple con lo que se pidio?</li>
+                        <li>Review de code quality: es limpio, seguro, mantenible?</li>
+                        <li>Clasificacion de issues por severidad (blocking vs mejoras)</li>
+                        <li>Iterar hasta que no haya issues blocking</li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- Receiving Code Review -->
+            <section id="receiving-review">
+                <div class="skill-detail">
+                    <div class="skill-header">
+                        <div>
+                            <div class="skill-name">Receiving Code Review</div>
+                            <span class="card-tag tag-blue">Review</span>
+                        </div>
+                    </div>
+                    <div class="skill-when">
+                        <strong>Cuando se activa:</strong> Al recibir feedback de code review, ANTES de implementar sugerencias &mdash; especialmente si el feedback parece confuso o tecnicamente cuestionable.
+                    </div>
+                    <h4>Principio clave</h4>
+                    <p>No aceptar feedback ciegamente. Requiere <strong>rigor tecnico</strong>, no acuerdo performativo. Si una sugerencia no tiene sentido, cuestionar con evidencia en vez de implementarla a ciegas.</p>
+                    <ul>
+                        <li>Entender la intencion detras de cada comentario</li>
+                        <li>Verificar que la sugerencia realmente mejora el codigo</li>
+                        <li>Si no estas de acuerdo, explicar por que con datos</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Verification -->
+            <section id="verification">
+                <div class="skill-detail">
+                    <div class="skill-header">
+                        <div>
+                            <div class="skill-name">Verification Before Completion</div>
+                            <span class="card-tag tag-green">Calidad</span>
+                        </div>
+                    </div>
+                    <div class="skill-when">
+                        <strong>Cuando se activa:</strong> Cuando estas a punto de declarar que el trabajo esta completo, arreglado o pasando &mdash; ANTES de commitear o crear PRs.
+                    </div>
+                    <h4>La regla: Evidencia antes de afirmaciones</h4>
+                    <ol>
+                        <li><strong>Ejecutar</strong> los tests/verificaciones relevantes</li>
+                        <li><strong>Leer</strong> el output real (no asumir que paso)</li>
+                        <li><strong>Confirmar</strong> que el output muestra exito</li>
+                        <li><strong>Solo entonces</strong> declarar que esta completo</li>
+                    </ol>
+                    <div class="callout callout-info">
+                        <div class="callout-title">Anti-patron</div>
+                        Decir "deberia funcionar" o "los tests deberian pasar" sin haberlos ejecutado. Superpowers PROHIBE esto.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Finishing Branch -->
+            <section id="finishing-branch">
+                <div class="skill-detail">
+                    <div class="skill-header">
+                        <div>
+                            <div class="skill-name">Finishing a Development Branch</div>
+                            <span class="card-tag tag-pink">Cierre</span>
+                        </div>
+                    </div>
+                    <div class="skill-when">
+                        <strong>Cuando se activa:</strong> Cuando la implementacion esta completa, todos los tests pasan, y necesitas decidir como integrar el trabajo.
+                    </div>
+                    <h4>Opciones que presenta</h4>
+                    <ul>
+                        <li><strong>Merge:</strong> Integrar directamente en la rama base</li>
+                        <li><strong>Pull Request:</strong> Crear PR para review externo</li>
+                        <li><strong>Descartar:</strong> Si el trabajo no convence, limpiar sin afectar nada</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Writing Skills -->
+            <section id="writing-skills">
+                <div class="skill-detail">
+                    <div class="skill-header">
+                        <div>
+                            <div class="skill-name">Writing Skills</div>
+                            <span class="card-tag tag-purple">Meta</span>
+                        </div>
+                    </div>
+                    <div class="skill-when">
+                        <strong>Cuando se activa:</strong> Cuando se crean nuevas skills, se editan existentes, o se verifican skills antes de deployment.
+                    </div>
+                    <h4>Que hace</h4>
+                    <p>Guia para crear tus propias skills personalizadas. Cada skill es un archivo <code>SKILL.md</code> con frontmatter YAML que define nombre, descripcion y cuando activarse.</p>
+                </div>
+            </section>
+
+            <!-- Using Superpowers -->
+            <section id="using-superpowers">
+                <div class="skill-detail">
+                    <div class="skill-header">
+                        <div>
+                            <div class="skill-name">Using Superpowers</div>
+                            <span class="card-tag tag-purple">Meta</span>
+                        </div>
+                    </div>
+                    <div class="skill-when">
+                        <strong>Cuando se activa:</strong> Al inicio de cualquier conversacion. Establece como encontrar y usar las skills disponibles.
+                    </div>
+                    <h4>Regla critica</h4>
+                    <p>Si hay incluso un <strong>1% de probabilidad</strong> de que una skill aplique a la tarea actual, DEBE invocarse. Las skills tienen prioridad sobre el comportamiento por defecto de Claude Code.</p>
+                </div>
+            </section>
+
+            <hr>
+
+            <!-- Cuando usar cada skill -->
+            <section id="cuando-usar">
+                <h2>Referencia rapida: Cuando usar cada skill</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Situacion</th>
+                            <th>Skill</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>"Quiero construir X"</td><td><code>brainstorming</code> &rarr; <code>writing-plans</code> &rarr; <code>subagent-driven-development</code></td></tr>
+                        <tr><td>"Esto no funciona / hay un bug"</td><td><code>systematic-debugging</code> &rarr; <code>test-driven-development</code></td></tr>
+                        <tr><td>"Necesito anadir esta feature"</td><td><code>brainstorming</code> &rarr; <code>using-git-worktrees</code> &rarr; <code>writing-plans</code></td></tr>
+                        <tr><td>"Revisa mi codigo"</td><td><code>requesting-code-review</code></td></tr>
+                        <tr><td>"Ya termine, haz merge"</td><td><code>verification-before-completion</code> &rarr; <code>finishing-a-development-branch</code></td></tr>
+                        <tr><td>"Hay 5 tareas independientes"</td><td><code>dispatching-parallel-agents</code></td></tr>
+                        <tr><td>"Me dieron feedback en el PR"</td><td><code>receiving-code-review</code></td></tr>
+                        <tr><td>"Quiero trabajar en una feature sin romper main"</td><td><code>using-git-worktrees</code></td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Comandos -->
+            <section id="comandos">
+                <h2>Comandos slash disponibles</h2>
+                <table>
+                    <thead>
+                        <tr><th>Comando</th><th>Que hace</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>/brainstorm</code></td><td>Inicia una sesion de diseno colaborativo</td></tr>
+                        <tr><td><code>/write-plan</code></td><td>Crea un plan de implementacion detallado</td></tr>
+                        <tr><td><code>/execute-plan</code></td><td>Ejecuta un plan existente paso a paso</td></tr>
+                    </tbody>
+                </table>
+                <p style="color: var(--text-muted); font-size: 13px; margin-top: 8px;">El resto de skills se activan automaticamente segun el contexto. No necesitan slash command.</p>
+            </section>
+
+            <!-- Ecosistema -->
+            <section id="ecosistema">
+                <h2>Ecosistema Superpowers</h2>
+                <p>Ademas del plugin principal, el marketplace de Superpowers incluye:</p>
+
+                <div class="card-grid">
+                    <div class="card">
+                        <div class="card-title">superpowers-chrome</div>
+                        <div class="card-desc">Acceso directo a Chrome DevTools Protocol. Controla un navegador desde Claude Code para testing visual, scraping o debugging de UIs.</div>
+                        <span class="card-tag tag-orange">BETA</span>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">episodic-memory</div>
+                        <div class="card-desc">Busqueda semantica de conversaciones pasadas. Recuerda decisiones, patrones y discusiones entre sesiones.</div>
+                        <span class="card-tag tag-purple">v1.0.15</span>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">elements-of-style</div>
+                        <div class="card-desc">Guia de escritura basada en "The Elements of Style" de Strunk. Reglas para escritura clara, concisa y correcta.</div>
+                        <span class="card-tag tag-green">v1.0.0</span>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">double-shot-latte</div>
+                        <div class="card-desc">Elimina las interrupciones "Quieres que continue?". Evalua automaticamente si Claude debe seguir trabajando.</div>
+                        <span class="card-tag tag-blue">v1.2.0</span>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">claude-session-driver</div>
+                        <div class="card-desc">Lanza, controla y monitorea otras sesiones de Claude Code como workers via tmux.</div>
+                        <span class="card-tag tag-pink">v1.0.1</span>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">superpowers-lab</div>
+                        <div class="card-desc">Skills experimentales: automatizacion tmux, descubrimiento MCP, deteccion de funciones duplicadas, mensajes Slack.</div>
+                        <span class="card-tag tag-orange">Experimental</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Configuracion -->
+            <section id="config">
+                <h2>Configuracion</h2>
+
+                <h3>Ubicacion de archivos</h3>
+                <table>
+                    <thead>
+                        <tr><th>Que</th><th>Donde</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Plugin instalado</td><td><code>~/.claude/plugins/cache/superpowers-marketplace/superpowers/</code></td></tr>
+                        <tr><td>Skills</td><td><code>.../superpowers/skills/[nombre-skill]/SKILL.md</code></td></tr>
+                        <tr><td>Comandos</td><td><code>.../superpowers/commands/[nombre].md</code></td></tr>
+                        <tr><td>Plugins instalados</td><td><code>~/.claude/plugins/installed_plugins.json</code></td></tr>
+                        <tr><td>Marketplaces</td><td><code>~/.claude/plugins/known_marketplaces.json</code></td></tr>
+                    </tbody>
+                </table>
+
+                <h3>Actualizar Superpowers</h3>
+                <pre><code># En Terminal:
+cd ~/.claude/plugins/cache/superpowers-marketplace/superpowers
+git pull origin main</code></pre>
+            </section>
+
+            <!-- Actualizaciones -->
+            <section id="actualizaciones">
+                <h2>Historial de versiones</h2>
+
+                <h3>v5.0.7 (actual)</h3>
+                <ul>
+                    <li>Release estable actual</li>
+                    <li>Configuracion ES Module</li>
+                    <li>14 skills completas</li>
+                </ul>
+
+                <h3>v5.0.5 (marzo 2026)</h3>
+                <ul>
+                    <li>Compatibilidad ESM: renombrado <code>server.js</code> a <code>server.cjs</code> para Node.js 22+</li>
+                    <li>Estabilidad Windows: desactivado PID monitoring en Windows/MSYS2</li>
+                    <li>Limpieza de procesos mejorada con escalamiento SIGKILL</li>
+                    <li>Restaurado control de usuario para elegir entre subagent-driven y ejecucion directa</li>
+                </ul>
+
+                <div class="callout callout-info">
+                    <div class="callout-title">Mantener actualizado</div>
+                    El repositorio se actualiza frecuentemente. Para obtener la ultima version:<br>
+                    <code>cd ~/.claude/plugins/cache/superpowers-marketplace/superpowers && git pull</code>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <div class="last-updated">
+                <p>Guia generada el 6 de abril de 2026</p>
+                <p>Fuente: <a href="https://github.com/obra/superpowers" style="color: var(--accent)">github.com/obra/superpowers</a> &middot; Licencia MIT &middot; Autor: Jesse Vincent</p>
+                <p style="margin-top: 8px;">Para actualizar esta guia, pide a Claude Code: "actualiza la guia de superpowers"</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Smooth scroll & active nav -->
+    <script>
+        // Highlight active nav item on scroll
+        const sections = document.querySelectorAll('section[id], div[id]');
+        const navLinks = document.querySelectorAll('.sidebar a');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(link => {
+                        link.classList.toggle('active',
+                            link.getAttribute('href') === '#' + entry.target.id
+                        );
+                    });
+                }
+            });
+        }, { rootMargin: '-20% 0px -70% 0px' });
+
+        sections.forEach(section => observer.observe(section));
+    </script>
+</body>
+</html>
